@@ -59,15 +59,11 @@ version = "0.13.7"
 [tool.hatch.build]
 include = ["equinox/*"]
 
-[tool.pyrefly]
-project-includes = ["equinox", "tests"]
-permissive-ignores = true
-
 [tool.pyright]
 include = ["equinox", "tests"]
 reportFunctionMemberAccess = false
 reportIncompatibleMethodOverride = true
-reportIncompatibleVariableOverride = false # Incompatible with eqx.AbstractVar
+reportIncompatibleVariableOverride = true # Incompatible with eqx.AbstractVar
 
 [tool.pytest.ini_options]
 addopts = "--jaxtyping-packages=equinox,beartype.beartype(conf=beartype.BeartypeConf(strategy=beartype.BeartypeStrategy.On))"
@@ -100,3 +96,15 @@ order-by-type = false
 
 [tool.uv]
 default-groups = ["dev", "docs", "tests"]
+
+[tool.pyrefly]
+project-includes = [
+    "equinox",
+    "tests",
+]
+infer-with-first-use = false
+permissive-ignores = true
+
+[tool.pyrefly.errors]
+missing-attribute=false
+bad-override=false

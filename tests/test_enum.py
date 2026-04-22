@@ -54,17 +54,21 @@ def test_where():
     class C(A):  # pyright: ignore
         w = "quux"
 
+    # pyrefly: ignore [bad-argument-type]
     assert A.where(True, A.x, A.y) == A.x
+    # pyrefly: ignore [bad-argument-type]
     assert A.where(False, A.x, A.y) == A.y
 
     with pytest.raises(ValueError):
         A.where(True, A.x, B.z)  # pyright: ignore
 
     with pytest.raises(ValueError):
+        # pyrefly: ignore [bad-argument-type]
         A.where(True, A.x, C.w)
 
     @jax.jit
     def run(pred, a):
+        # pyrefly: ignore [bad-argument-type]
         return A.where(pred, a, A.x)
 
     true = jnp.array(True)
@@ -89,6 +93,7 @@ def test_repr():
 
     @jax.vmap
     def return_enum(_) -> A:
+        # pyrefly: ignore [bad-return]
         return A.x
 
     result = return_enum(jnp.arange(2))
@@ -148,30 +153,48 @@ def test_inheritance_and_len():
     with pytest.raises(ValueError):
         D1.d == A.a  # pyright: ignore
 
+    # pyrefly: ignore [bad-argument-type]
     assert C1.promote(A.a) == C1.a
+    # pyrefly: ignore [bad-argument-type]
     assert C2.promote(A.a) == C2.a
+    # pyrefly: ignore [bad-argument-type]
     assert C1.promote(B.b) == C1.b
+    # pyrefly: ignore [bad-argument-type]
     assert C2.promote(B.b) == C2.b
 
     with pytest.raises(ValueError):
+        # pyrefly: ignore [bad-argument-type]
         C1.promote(C1.c)
 
     with pytest.raises(ValueError):
+        # pyrefly: ignore [bad-argument-type]
         C1.promote(C2.c)
 
+    # pyrefly: ignore [bad-argument-type]
     assert D1.promote(A.a) == D1.a
+    # pyrefly: ignore [bad-argument-type]
     assert D1.promote(B.b) == D1.b
+    # pyrefly: ignore [bad-argument-type]
     assert D1.promote(C1.a) == D1.a
+    # pyrefly: ignore [bad-argument-type]
     assert D1.promote(C1.b) == D1.b
+    # pyrefly: ignore [bad-argument-type]
     assert D1.promote(C1.c) == D1.c
 
+    # pyrefly: ignore [bad-argument-type]
     assert D2.promote(A.a) == D2.a
+    # pyrefly: ignore [bad-argument-type]
     assert D2.promote(B.b) == D2.b
+    # pyrefly: ignore [bad-argument-type]
     assert D2.promote(C2.a) == D2.a
+    # pyrefly: ignore [bad-argument-type]
     assert D2.promote(C2.b) == D2.b
+    # pyrefly: ignore [bad-argument-type]
     assert D2.promote(C2.c) == D2.c
 
+    # pyrefly: ignore [bad-argument-type]
     assert C1.promote(B.b) != C1.a
+    # pyrefly: ignore [bad-argument-type]
     assert D2.promote(A.a) != D2.b
 
     assert len(A) == 1
@@ -194,9 +217,13 @@ def test_inheritance2():
     class C(A, B):  # pyright: ignore
         pass
 
+    # pyrefly: ignore [bad-argument-type]
     assert C.promote(A.a) == C.a
+    # pyrefly: ignore [bad-argument-type]
     assert C.promote(A.b) == C.b
+    # pyrefly: ignore [bad-argument-type]
     assert C.promote(B.a) == C.a
+    # pyrefly: ignore [bad-argument-type]
     assert C.promote(B.c) == C.c
 
 
@@ -274,10 +301,12 @@ def test_compile_time_eval():
 
     @jax.jit
     def f(pred):
+        # pyrefly: ignore [bad-argument-type]
         x = A.where(True, A.a, A.b)
         assert not x.is_traced()
         y = x == A.a
         assert y
+        # pyrefly: ignore [bad-argument-type]
         z = A.where(pred, A.a, A.b)
         assert z.is_traced()
 

@@ -3,6 +3,7 @@ import warnings
 from typing import Literal
 
 
+# pyrefly: ignore [bad-assignment]
 EQX_ON_ERROR: Literal["raise", "breakpoint", "nan", "off"] = os.environ.get(
     "EQX_ON_ERROR", "raise"
 )  # pyright: ignore

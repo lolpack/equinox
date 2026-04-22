@@ -1140,6 +1140,7 @@ def filter_checkpoint(
 
     if fun is sentinel:
         return ft.partial(  # pyright: ignore
+            # pyrefly: ignore [bad-argument-type]
             filter_checkpoint,
             prevent_cse=prevent_cse,
             policy=policy,

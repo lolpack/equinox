@@ -336,6 +336,7 @@ noinline_p.multiple_results = True
 noinline_p.def_impl(_noinline_impl)
 noinline_p.def_abstract_eval(_noinline_abstract)
 ad.primitive_jvps[noinline_p] = _noinline_jvp
+# pyrefly: ignore [unsupported-operation]
 ad.primitive_transposes[noinline_p] = _noinline_transpose
 batching.primitive_batchers[noinline_p] = _noinline_batch
 mlir.register_lowering(noinline_p, _noinline_mlir)

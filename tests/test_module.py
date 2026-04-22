@@ -770,6 +770,7 @@ def test_init_as_abstract(field):
         def foo(self):
             return 1
 
+    # pyrefly: ignore [missing-argument]
     x = Concrete()
     leaves, treedef = jtu.tree_flatten(x)
     assert len(leaves) == 0

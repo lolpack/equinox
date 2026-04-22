@@ -103,11 +103,13 @@ def test_methods(call, outer):
         if outer:
             assert eqx.filter_vmap(m)(y) == 6
         else:
+            # pyrefly: ignore [bad-argument-type, missing-argument]
             assert m(y) == 6
     else:
         if outer:
             assert eqx.filter_vmap(m.method)(y) == 6
         else:
+            # pyrefly: ignore [bad-argument-type, missing-argument]
             assert m.method(y) == 6
 
 

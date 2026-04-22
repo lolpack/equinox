@@ -68,6 +68,7 @@ def test_abstract_attribute():
     assert D.__abstractvars__ == frozenset()
     assert D.__abstractclassvars__ == frozenset()
 
+    # pyrefly: ignore [bad-argument-type]
     d = D("hi", True)
     assert d.x is True
     assert d.y == "hi"

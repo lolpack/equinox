@@ -112,13 +112,17 @@ def test_methods(call, outer):
 
     if call:
         if outer:
+            # pyrefly: ignore [bad-argument-type, missing-argument]
             assert eqx.filter_grad(m)(y) == 1
         else:
+            # pyrefly: ignore [bad-argument-type, missing-argument]
             assert m(y) == grad_m
     else:
         if outer:
+            # pyrefly: ignore [bad-argument-type, missing-argument]
             assert eqx.filter_grad(m.method)(y) == 1
         else:
+            # pyrefly: ignore [bad-argument-type, missing-argument]
             assert m.method(y) == grad_m
 
 

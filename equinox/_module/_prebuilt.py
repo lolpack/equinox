@@ -17,7 +17,9 @@ class BoundMethod(Module):
     This stores `__self__` as a subnode.
     """
 
+    # pyrefly: ignore [bad-class-definition]
     __func__: types.FunctionType = field(static=True)
+    # pyrefly: ignore [bad-class-definition]
     __self__: Module
 
     def __post_init__(self):

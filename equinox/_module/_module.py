@@ -545,6 +545,7 @@ class Module(Hashable, metaclass=_ModuleMeta):
         self = super().__new__(cls)  # pyright: ignore[reportArgumentType]
         # We record currently-initialising modules
         _currently_initialising.add(self)
+        # pyrefly: ignore [bad-return]
         return self
 
     def __repr__(self) -> str:

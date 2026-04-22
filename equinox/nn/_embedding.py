@@ -71,8 +71,10 @@ class Embedding(Module):
                     "weight must have shape (num_embeddings, embedding_size)."
                 )
             if num_embeddings is None:
+                # pyrefly: ignore [redefinition]
                 num_embeddings: int = weight.shape[0]
             if embedding_size is None:
+                # pyrefly: ignore [redefinition]
                 embedding_size: int = weight.shape[1]
             if weight.shape != (num_embeddings, embedding_size):
                 raise ValueError(

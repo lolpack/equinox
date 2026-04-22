@@ -366,6 +366,7 @@ def _vprim_abstract_eval(*inputs, prim, __axis_size, __axis_name, __batch_axes, 
     inputs = [_mapped_aval(__axis_size, b, x) for x, b in zip(inputs, __batch_axes)]
     abstract_eval = _vprim_abstract_eval_registry[prim]
     outs = abstract_eval(*inputs, **dict(params))
+    # pyrefly: ignore [bad-argument-type]
     outs = [_unmapped_aval(__axis_size, __axis_name, 0, x) for x in outs]
     return outs
 

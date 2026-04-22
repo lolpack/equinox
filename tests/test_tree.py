@@ -26,7 +26,9 @@ def test_tree_at_replace(getkey):
 
     assert pytree1[:-2] == true_pytree1[:-2]
     assert pytree2[:-2] == true_pytree2[:-2]
+    # pyrefly: ignore [bad-index]
     assert jnp.all(pytree1[-2]["a"] == true_pytree1[-2]["a"])
+    # pyrefly: ignore [bad-index]
     assert jnp.all(pytree2[-2]["a"] == true_pytree2[-2]["a"])
     assert jnp.all(pytree1[-1].weight == true_pytree1[-1].weight)
     assert jnp.all(pytree1[-1].bias == true_pytree1[-1].bias)
@@ -110,6 +112,7 @@ def test_tree_at_replace_fn(getkey):
     pytree1 = eqx.tree_at(where, pytree, replace_fn=replace_fn)
 
     assert pytree1[:3] == true_pytree1[:3]
+    # pyrefly: ignore [bad-index]
     assert jnp.all(pytree1[3]["a"] == true_pytree1[3]["a"])
     assert jnp.all(pytree1[-1].weight == true_pytree1[-1].weight)
     assert jnp.all(pytree1[-1].bias == true_pytree1[-1].bias)
